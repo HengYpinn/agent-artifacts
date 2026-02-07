@@ -20,7 +20,8 @@ pytestmark = pytest.mark.skipif(
 
 @pytest.fixture()
 def storage():
-    schema = f"agent-artifacts_test_{uuid.uuid4().hex}"
+    # Postgres schema names cannot contain hyphens.
+    schema = f"agent_artifacts_test_{uuid.uuid4().hex}"
     with psycopg.connect(DSN) as conn:
         conn.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
     storage = PostgresStorage(dsn=DSN, schema=schema)
