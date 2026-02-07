@@ -1,0 +1,14 @@
+﻿kind: Skill
+name: deploy_fastapi_service
+version: 1.0.0
+type: workflow
+inputs:
+  repo_path: string
+steps:
+  - run: "docker compose build"
+  - run: "docker compose up -d"
+  - run: "curl -f http://localhost:8000/health"
+success:
+  condition: "last_exit_code == 0"
+fallback:
+  - run: "docker compose logs --tail=200"

@@ -1,0 +1,78 @@
+name: ci
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[langgraph]"
+          pip install pytest pytest-asyncio
+
+      - name: Run test suite
+        run: python -m pytest -q
+
+  postgres-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: agent-artifacts_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d agent-artifacts_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      AGENT_ARTIFACTS_TEST_POSTGRES_DSN: postgresql://postgres:postgres@localhost:5432/agent-artifacts_test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[postgres]"
+          pip install pytest pytest-asyncio
+
+      - name: Wait for Postgres
+        run: |
+          python - <<'PY'
+          import time
+          import psycopg
+          dsn = "postgresql://postgres:postgres@localhost:5432/agent-artifacts_test"
+          for _ in range(30):
+              try:
+                  with psycopg.connect(dsn) as conn:
+                      conn.execute("SELECT 1")
+                  break
+              except Exception:
+                  time.sleep(1)
+          else:
+              raise SystemExit("Postgres not ready")
+          PY
+
+      - name: Run Postgres storage tests
+        run: python -m pytest -q tests/integration/test_postgres_storage.py

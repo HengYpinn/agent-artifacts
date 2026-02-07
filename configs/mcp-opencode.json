@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "agent-artifacts": {
+      "type": "local",
+      "command": [
+        "agent-artifacts-mcp",
+        "--backend",
+        "sqlite",
+        "--db",
+        "C:/Users/you/.agent-artifacts/agent-artifacts.db"
+      ],
+      "enabled": true
+    }
+  }
+}

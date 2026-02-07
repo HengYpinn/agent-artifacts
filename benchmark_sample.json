@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-01-25T09:59:19.014518+00:00",
+  "config": {
+    "seed": 42,
+    "runs": 3,
+    "hallucination": {
+      "entries": 200,
+      "keys": 15,
+      "hallucination_rate": 0.25,
+      "correct_confidence_range": [
+        0.85,
+        0.99
+      ],
+      "hallucination_confidence_range": [
+        0.1,
+        0.9
+      ],
+      "confidence_threshold": 0.8
+    },
+    "skill_reuse": {
+      "tasks": 200,
+      "unique_skills": 20,
+      "plan_tokens": 200,
+      "skill_ref_tokens": 20,
+      "reuse_bias": 0.7
+    }
+  },
+  "hallucination": {
+    "baseline": {
+      "total": 200,
+      "committed": 200,
+      "hallucinations": 51,
+      "hallucinations_committed": 51
+    },
+    "agent-artifacts": {
+      "total": 200,
+      "committed": 149,
+      "hallucinations": 51,
+      "hallucinations_committed": 0
+    },
+    "hallucination_retention_rate": {
+      "baseline": 1.0,
+      "agent-artifacts": 0.0,
+      "reduction": 1.0
+    }
+  },
+  "skill_reuse": {
+    "baseline_tokens": 40000,
+    "agent-artifacts_tokens": 7240,
+    "token_savings": 32760,
+    "token_savings_pct": 0.819
+  },
+  "summary": {
+    "hallucination_retention_agent_artifacts": {
+      "min": 0.0,
+      "max": 0.0,
+      "avg": 0.0
+    },
+    "hallucination_reduction": {
+      "min": 1.0,
+      "max": 1.0,
+      "avg": 1.0
+    },
+    "skill_token_savings_pct": {
+      "min": 0.81,
+      "max": 0.819,
+      "avg": 0.8145
+    }
+  }
+}

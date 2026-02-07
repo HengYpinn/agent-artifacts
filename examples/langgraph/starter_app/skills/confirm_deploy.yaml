@@ -1,0 +1,7 @@
+kind: Skill
+name: confirm_deploy
+version: 1.0.0
+type: prompt
+description: Confirm deployment choices for the user.
+content: |
+  Confirm deploy mode: {{ deploy_mode }}

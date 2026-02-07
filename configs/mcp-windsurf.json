@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "agent-artifacts": {
+      "command": "agent-artifacts-mcp",
+      "args": ["--backend", "sqlite", "--db", "/path/to/agent-artifacts.db"],
+      "env": {}
+    }
+  }
+}

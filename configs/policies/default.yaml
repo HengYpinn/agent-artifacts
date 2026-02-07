@@ -1,0 +1,14 @@
+version: "1.0"
+require_human_approval: false
+rules:
+  - name: confidence_threshold
+    on_fail: reject
+    config:
+      threshold: 0.85
+  - name: contradiction_check
+    on_fail: reject
+  - name: pii_check
+    on_fail: needs_review
+    config:
+      patterns: ["email", "phone", "ssn", "credit_card"]
+      max_matches: 5

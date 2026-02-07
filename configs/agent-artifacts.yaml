@@ -1,0 +1,22 @@
+# Example Agent Artifacts configuration.
+# Copy this file to ~/.agent-artifacts/agent-artifacts.yaml or set AGENT_ARTIFACTS_CONFIG to its path.
+
+storage:
+  backend: sqlite
+  db: ~/.agent-artifacts/agent-artifacts.db
+  backend_config: {}
+
+mcp:
+  # Comma-separated Origin allowlist for MCP HTTP/SSE. Use ["*"] to allow all.
+  allowed_origins: []
+
+memory_types:
+  mode: off
+  types:
+    - episodic
+    - semantic
+    - preference
+    - procedural
+    - decision_trace
+  custom_prefixes:
+    - custom.
