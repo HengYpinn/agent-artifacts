@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "agent-artifacts"
 version = "0.1.0"
 description = "Transactional memory + skill artifacts for AI agents"
-readme = "README.md"
+readme = "README_PYPI.md"
 authors = [
   { name = "HengYpinn" }
 ]
@@ -17,6 +17,13 @@ dependencies = [
   "jsonschema>=4.21",
   "semver>=3.0.0",
 ]
+
+
+[project.urls]
+Homepage = "https://github.com/HengYpinn/agent-artifacts"
+Repository = "https://github.com/HengYpinn/agent-artifacts"
+Documentation = "https://github.com/HengYpinn/agent-artifacts/blob/main/docs/README.md"
+Issues = "https://github.com/HengYpinn/agent-artifacts/issues"
 
 [project.optional-dependencies]
 langgraph = ["langgraph>=0.0.50"]

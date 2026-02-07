@@ -1,4 +1,4 @@
-﻿# Agent Artifacts: Transactional Memory and Skill Artifacts for AI Agents
+# Agent Artifacts: Transactional Memory and Skill Artifacts for AI Agents
 Agent Artifacts is an open-source **memory correctness + procedural skill + auditability layer** for AI agents.
 It makes agents more reliable by turning "memory" into **structured artifacts** that can be **validated, versioned, and replayed**.
 

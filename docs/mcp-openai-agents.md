@@ -1,4 +1,4 @@
-﻿# OpenAI Agents SDK + MCP Setup
+# OpenAI Agents SDK + MCP Setup
 
 This guide shows how to connect the OpenAI Agents SDK to the Agent Artifacts MCP server.
 
